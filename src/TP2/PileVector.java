@@ -2,15 +2,15 @@ package TP2;
 
 import java.util.Vector;
 
-public class PileVector implements Pile {
+public class PileVector<T> implements Pile<T> {
 
-    private Vector<Object> vect;
+    private Vector<T> vect;
 
     public PileVector() {
-        vect = new Vector<>();
+        vect = new Vector<T>();
     }
 
-    public void Empiler(Object element) {
+    public void Empiler(T element) {
         vect.add(element);
     }
 
@@ -25,7 +25,7 @@ public class PileVector implements Pile {
         return vect.isEmpty();
     }
 
-    public Object Sommet() throws PileVideErreur {
+    public T Sommet() throws PileVideErreur {
         if (vect.isEmpty()) {
             throw new PileVideErreur();
         }
