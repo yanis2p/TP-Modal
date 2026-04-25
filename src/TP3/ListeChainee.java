@@ -69,4 +69,121 @@ public class ListeChainee<T> {
 
         return val;
     }
+    
+    public void add(int position, T obj ) {
+    	if(position < 0 || position > taille)
+    		return;
+    	
+    	Cellule<T> temp = debut;
+    	
+    	for( int i = 0; i < position ; i++) {
+    		temp = temp.suivante;
+    	}
+    	
+    	temp.chaineSuivante(obj);
+    	taille++;
+    }
+    
+    public T get(int position) {
+    	
+    	if(position < 0 || position >= taille)
+    		return null;
+    	
+    	Cellule<T> temp = debut.suivante;
+    	
+    	for(int i = 0; i < position; i++) {
+    		
+    		temp = temp.suivante;
+    		
+    	}
+    	
+    	return temp.contenu;
+    	
+    }
+    
+    public void set(int position, T obj) {
+    	
+    	if(position < 0 || position >= taille)
+    		return;
+    	
+    	Cellule<T> temp = debut.suivante;
+    	
+    	for(int i = 0; i < position; i++) {
+    		
+    		temp = temp.suivante;
+    		
+    	}
+    	
+    	temp.contenu = obj;
+    }
+    
+    public T remove(int position){
+    	
+    	if(position < 0 || position >= taille)
+    		return null;
+    	
+    	Cellule<T> temp = debut.suivante;
+    	
+    	for( int i = 0; i < position; i++) {
+    		
+    		temp = temp.suivante;
+    		
+    	}
+    	
+    	T val = temp.supprime();
+    	taille--;
+    	
+    	return val;
+    }
+    
+    public int indexOf(T obj) {
+    	
+    	Cellule<T> temp = this.debut;
+    	int position = -1;
+    	
+    	while(temp.suivante != fin) {
+    		
+    		temp = temp.suivante;
+    		position++;
+    		
+    		if(temp.contenu.equals(obj))
+    			return position;
+    	}
+    	
+    	return -1;
+    }
+    
+    public int lastIndexOf(T obj) {
+    	
+    	Cellule<T> temp = this.debut;
+    	int position = -1;
+    	int occurence = -1;
+    	
+    	while(temp.suivante != fin) {
+    		
+    		temp = temp.suivante;
+    		position++;
+    		
+    		if(temp.contenu != null && temp.contenu.equals(obj))
+    			occurence = position;
+    	}
+    	
+    	return occurence;
+    	
+    }
+    
+    public boolean contains(T obj) {
+    	
+    	Cellule<T> temp = this.debut;
+    	
+		while(temp.suivante != fin) {
+		    		
+			temp = temp.suivante;
+			
+			if(temp.contenu != null && temp.contenu.equals(obj))
+				return true;
+		}
+		
+		return false;
+    }
 }
